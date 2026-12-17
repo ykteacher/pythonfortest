@@ -28,12 +28,5 @@ npm run dev
 npm run build
 ```
 
-## GitHub Pages Üzerinde Yayınlama
 
-Bu proje `.github/workflows/deploy.yml` dosyası ve göreli (`./`) derleme yolları ile GitHub Pages için hazır yapılandırılmıştır:
-
-1. Projeyi GitHub deponuza (`main` veya `master` dalına) yükleyin.
-2. GitHub deponuzda **Settings > Pages** bölümüne gidin.
-3. **Build and deployment > Source** ayarını **GitHub Actions** olarak seçin.
-4. İşlem tamamlandığında uygulamanız `https://<kullanici-adiniz>.github.io/<depo-adiniz>/` adresinde otomatik olarak yayına alınacaktır.
 
