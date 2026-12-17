@@ -1,0 +1,6 @@
+{
+  "name": "Python For Döngüsü Testi",
+  "description": "Python for döngüsü konusunda rastgele şıklı 20 soruluk etkileşimli test ve sonuç analiz uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
