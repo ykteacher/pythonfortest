@@ -3,7 +3,8 @@ export type QuestionTopic =
   | 'Toplama ve Sayaç'
   | 'Liste ve Metin'
   | 'Koşullu Döngüler'
-  | 'Adım ve Geri Sayım';
+  | 'Adım ve Geri Sayım'
+  | 'while Döngüsü';
 
 export interface RawQuestion {
   id: number;
@@ -115,17 +116,16 @@ for s in sayilar:
   },
   {
     id: 7,
-    topic: 'Liste ve Metin',
-    prompt: 'Kod çalıştırıldığında ekrana hangi sayı yazdırılır?',
-    code: `liste = [2, 4, 6]
-toplam = 0
-for eleman in liste:
-    toplam = toplam + eleman
-print(toplam)`,
-    correctAnswer: '12',
-    distractors: ['6', '10', '24'],
+    topic: 'while Döngüsü',
+    prompt: 'Bu while döngüsü çalıştırıldığında ekrana sırasıyla hangi sayılar yazdırılır?',
+    code: `i = 1
+while i <= 4:
+    print(i)
+    i = i + 1`,
+    correctAnswer: '1, 2, 3, 4',
+    distractors: ['1, 2, 3', '0, 1, 2, 3', '1, 2, 3, 4, 5'],
     explanation:
-      'Listedeki tüm elemanlar (2 + 4 + 6) toplam değişkenine eklenir ve sonuç 12 yazdırılır.',
+      'i değeri 1’den başlar ve 4’e eşit olana kadar her adımda 1 artarak 1, 2, 3, 4 değerlerini yazdırır.',
   },
   {
     id: 8,
@@ -152,28 +152,31 @@ for harf in kelime:
   },
   {
     id: 10,
-    topic: 'range() Kullanımı',
-    prompt: 'Döngü boyunca ekrana sırasıyla hangi değerler yazdırılır?',
-    code: `for i in range(1, 4):
-    sonuc = i * 2
-    print(sonuc)`,
-    correctAnswer: '2, 4, 6',
-    distractors: ['1, 2, 3', '2, 4, 6, 8', '0, 2, 4'],
+    topic: 'while Döngüsü',
+    prompt: 'Kod çalıştırıldığında while döngüsü ekrana sırasıyla ne yazdırır?',
+    code: `i = 0
+while i < 6:
+    print(i)
+    i = i + 2`,
+    correctAnswer: '0, 2, 4',
+    distractors: ['0, 2, 4, 6', '2, 4, 6', '0, 1, 2, 3, 4, 5'],
     explanation:
-      'i değeri 1, 2 ve 3 olur. Her adımda 2 ile çarpıldığı için 2, 4, 6 değerleri yazdırılır.',
+      'i değeri 0’dan başlar ve ikişer artar. i = 6 olduğunda i < 6 koşulu sağlanmadığı için döngü durur.',
   },
   {
     id: 11,
-    topic: 'Toplama ve Sayaç',
-    prompt: 'Kodun sonunda ekrana yazdırılan carpim değeri kaçtır?',
-    code: `carpim = 1
-for i in range(1, 4):
-    carpim = carpim * i
-print(carpim)`,
+    topic: 'while Döngüsü',
+    prompt: 'while döngüsü tamamlandığında ekrana yazdırılan toplam değeri kaçtır?',
+    code: `i = 1
+toplam = 0
+while i <= 3:
+    toplam = toplam + i
+    i = i + 1
+print(toplam)`,
     correctAnswer: '6',
-    distractors: ['24', '3', '1'],
+    distractors: ['3', '10', '4'],
     explanation:
-      'i değerleri 1, 2, 3 olur. Çarpım sırasıyla 1×1=1, 1×2=2, 2×3=6 değerine ulaşır.',
+      'i sırasıyla 1, 2 ve 3 olur. toplam değerine 1 + 2 + 3 eklenerek sonuç 6 yazdırılır.',
   },
   {
     id: 12,
@@ -190,18 +193,16 @@ print(puan)`,
   },
   {
     id: 13,
-    topic: 'Koşullu Döngüler',
-    prompt: 'Koşul içeren bu döngü çalıştırıldığında ekrana kaç yazdırılır?',
-    code: `sayilar = [4, 9, 2, 7]
-adet = 0
-for s in sayilar:
-    if s > 5:
-        adet = adet + 1
-print(adet)`,
-    correctAnswer: '2',
-    distractors: ['4', '16', '3'],
+    topic: 'while Döngüsü',
+    prompt: 'Geriye doğru sayan bu while döngüsünün çıktısı sırasıyla nedir?',
+    code: `sayac = 3
+while sayac > 0:
+    print(sayac)
+    sayac = sayac - 1`,
+    correctAnswer: '3, 2, 1',
+    distractors: ['3, 2, 1, 0', '2, 1, 0', '1, 2, 3'],
     explanation:
-      'Listede 5’ten büyük olan yalnızca 9 ve 7 vardır. Bu nedenle adet 2 kez artar.',
+      'sayac 3, 2, 1 değerlerini yazdırır. sayac = 0 olduğunda sayac > 0 koşulu yanlış olur ve döngü biter.',
   },
   {
     id: 14,
@@ -218,29 +219,31 @@ print(toplam)`,
   },
   {
     id: 15,
-    topic: 'Liste ve Metin',
-    prompt: 'Döngü tamamlandığında ekrana yazdırılan sayac değeri nedir?',
-    code: `isim = "Ali"
-sayac = 0
-for harf in isim:
-    sayac = sayac + 1
-print(sayac)`,
-    correctAnswer: '3',
-    distractors: ['2', '4', 'Ali'],
+    topic: 'while Döngüsü',
+    prompt: 'Döngü bittiğinde x değişkeninin ekrana yazdırdığı değer kaçtır?',
+    code: `x = 2
+while x < 10:
+    x = x + 3
+print(x)`,
+    correctAnswer: '11',
+    distractors: ['8', '10', '9'],
     explanation:
-      '"Ali" kelimesi 3 karakterden oluştuğu için döngü 3 kez çalışır ve sayac 3 olur.',
+      'x sırasıyla 2 → 5 → 8 → 11 olur. 11 < 10 yanlış olduğu için döngü durur ve ekrana 11 yazdırılır.',
   },
   {
     id: 16,
-    topic: 'Koşullu Döngüler',
-    prompt: 'Bu kod çalıştırıldığında ekrana sırasıyla hangi sayılar yazdırılır?',
-    code: `for i in range(1, 6):
-    if i % 2 == 0:
-        print(i)`,
-    correctAnswer: '2, 4',
-    distractors: ['1, 3, 5', '2, 4, 6', '0, 2, 4'],
+    topic: 'while Döngüsü',
+    prompt: 'Bu kod çalıştırıldığında ekrana yazdırılan adet değeri kaçtır?',
+    code: `adet = 0
+sayi = 1
+while sayi < 8:
+    adet = adet + 1
+    sayi = sayi + 2
+print(adet)`,
+    correctAnswer: '4',
+    distractors: ['3', '5', '8'],
     explanation:
-      '1 ile 5 arasındaki sayılardan 2’ye tam bölünen (çift) olanlar yalnızca 2 ve 4’tür.',
+      'sayi sırasıyla 1, 3, 5 ve 7 değerlerindeyken döngü çalışır. Toplam 4 adım sürdüğü için adet 4 olur.',
   },
   {
     id: 17,
@@ -268,31 +271,31 @@ print(bakiye)`,
   },
   {
     id: 19,
-    topic: 'range() Kullanımı',
-    prompt: 'Döngü sona erdiğinde son değişkeninin ekrana yazdırdığı değer kaçtır?',
-    code: `son = 0
-for x in range(10, 14):
-    son = x
-print(son)`,
-    correctAnswer: '13',
-    distractors: ['14', '10', '46'],
+    topic: 'while Döngüsü',
+    prompt: 'while döngüsü sona erdiğinde ekrana yazdırılan puan değeri nedir?',
+    code: `puan = 10
+while puan > 4:
+    puan = puan - 2
+print(puan)`,
+    correctAnswer: '4',
+    distractors: ['6', '2', '0'],
     explanation:
-      'x sırasıyla 10, 11, 12, 13 olur. Döngü bittiğinde son değişkeninde kalan son değer 13’tür.',
+      'puan sırasıyla 10 → 8 → 6 → 4 olur. 4 > 4 yanlış olduğu için döngü biter ve puan 4 yazdırılır.',
   },
   {
     id: 20,
-    topic: 'Koşullu Döngüler',
-    prompt: 'Listedeki sayıları kontrol eden bu kodun çıktısı nedir?',
-    code: `notlar = [12, 45, 30]
-en_buyuk = 0
-for n in notlar:
-    if n > en_buyuk:
-        en_buyuk = n
-print(en_buyuk)`,
-    correctAnswer: '45',
-    distractors: ['30', '87', '12'],
+    topic: 'while Döngüsü',
+    prompt: 'Kodun sonunda ekrana yazdırılan sonuc değeri kaçtır?',
+    code: `k = 1
+sonuc = 1
+while k <= 3:
+    sonuc = sonuc * 2
+    k = k + 1
+print(sonuc)`,
+    correctAnswer: '8',
+    distractors: ['6', '4', '16'],
     explanation:
-      'İlk turda en_buyuk 12 olur, ikinci turda 45 > 12 olduğu için 45 olur; 30 > 45 yanlış olduğu için değişmez.',
+      'Döngü k = 1, 2 ve 3 için 3 kez çalışır. sonuc sırasıyla 2, 4 ve 8 değerini alır.',
   },
 ];
 

@@ -82,7 +82,7 @@ export function ResultsView({ attempt, onRetry }: ResultsViewProps) {
 
   const handleCopySummary = async () => {
     const lines = [
-      `# Python For Döngüsü Test Sonucu`,
+      `# Python Döngü (for & while) Test Sonucu`,
       `- Puan: ${attempt.correctCount} / ${attempt.totalQuestions} (%${attempt.scorePercent})`,
       `- Doğru: ${attempt.correctCount} | Yanlış: ${attempt.wrongCount} | Boş: ${attempt.blankCount}`,
       `- Süre: ${formatDuration(attempt.elapsedSeconds)}`,
@@ -120,7 +120,8 @@ export function ResultsView({ attempt, onRetry }: ResultsViewProps) {
               {attempt.scorePercent})
             </h1>
             <p className="mt-2 text-sm text-slate-600 max-w-2xl leading-relaxed">
-              Python <code className="font-mono text-slate-900">for</code> döngüsü
+              Python <code className="font-mono text-slate-900">for</code> ve{' '}
+              <code className="font-mono text-slate-900">while</code> döngüsü
               sorularındaki performansınız aşağıda konu başlıklarına göre ve soru
               bazlı çözümlerle listelenmiştir.
             </p>

@@ -33,8 +33,8 @@ export function HistoryView({
           Henüz Tamamlanmış Test Yok
         </h1>
         <p className="text-sm text-slate-600 mb-6">
-          20 soruluk Python for döngüsü testini tamamladığınızda sonuçlarınız
-          karşılaştırma yapabilmeniz için burada saklanır.
+          20 soruluk Python for ve while döngüsü testini tamamladığınızda
+          sonuçlarınız karşılaştırma yapabilmeniz için burada saklanır.
         </p>
         <button
           type="button"

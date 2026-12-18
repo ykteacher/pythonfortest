@@ -6,7 +6,7 @@ interface PythonCodeBlockProps {
   compact?: boolean;
 }
 
-const PYTHON_KEYWORDS = new Set(['for', 'in', 'if', 'else', 'elif']);
+const PYTHON_KEYWORDS = new Set(['for', 'while', 'in', 'if', 'else', 'elif']);
 const PYTHON_BUILTINS = new Set(['range', 'print']);
 
 interface Token {

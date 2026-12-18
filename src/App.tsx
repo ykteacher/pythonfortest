@@ -138,7 +138,7 @@ export default function App() {
             onClick={() => setActiveTab('quiz')}
             className="text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Python For Testi
+            Python Döngü Testi
           </button>
 
           <nav
@@ -258,7 +258,7 @@ export default function App() {
       {/* Quiet Footer */}
       <footer className="border-t border-slate-200 bg-white">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>Python For Döngüsü · 20 Soruluk Etkileşimli Değerlendirme</span>
+          <span>Python for ve while Döngüleri · 20 Soruluk Etkileşimli Test</span>
           <span>Klavye Kısayolları: A-D / 1-4 ile seç, Ok tuşları ile geç</span>
         </div>
       </footer>
